@@ -1,0 +1,1 @@
+ .error-page{min-height:72vh;padding-top:15vh}.error-page h1{font-size:clamp(70px,12vw,150px);margin:55px 0 25px}.error-page h1 span{color:var(--cyan)}.error-page p{color:#aeb2b1;margin-bottom:28px}@media(max-width:650px){.error-page{padding-top:12vh}.error-page h1{font-size:18vw}}

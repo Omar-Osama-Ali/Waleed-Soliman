@@ -16,3 +16,12 @@ A responsive, frontend-only personal portfolio. Open `index.html` locally or dep
 - `assets/` — portrait and favicon
 
 No backend, form, analytics, tracking or database is included.
+
+## Refinements in this build
+- Added a working dark/light theme toggle with saved preference.
+- Added a custom `404.html` page.
+- Added a print stylesheet, favicon ICO, safe-area spacing, stronger touch targets and pressed-state feedback.
+- Added last-updated display and a lightweight toast region for future copy actions.
+- Cookie consent, privacy/terms/refund pages, authentication, database security, rate limiting and form states are intentionally not implemented: this static portfolio does not collect data, sell products, use accounts, or submit forms.
+- No UTM tracking or third-party analytics are added.
+- Before deployment, replace the sitemap placeholder with the real public URL. Do not publish with `YOUR-PUBLISHED-DOMAIN` unchanged.
