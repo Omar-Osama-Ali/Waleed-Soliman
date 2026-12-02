@@ -96,7 +96,7 @@
       project.hidden = !matches || collapsed;
     });
     if (moreButton) {
-      const canExpand = mobileQuery.matches && matching.length > 6;
+      const canExpand = mobileQuery.matches && matching.length > 3;
       moreButton.hidden = !canExpand;
       moreButton.setAttribute('aria-expanded', String(expanded));
       moreButton.innerHTML = expanded
@@ -150,11 +150,28 @@
 
   // Avoid the floating contact control covering the main contact panel.
   const floatingContact = document.querySelector('.floating-whatsapp');
+  const heroSection = document.querySelector('#home');
   const contactSection = document.querySelector('#contact');
-  if (floatingContact && contactSection && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      floatingContact.classList.toggle('is-obscured', entries.some(entry => entry.isIntersecting));
-    }, { threshold: 0.12 });
-    observer.observe(contactSection);
+  if (floatingContact) {
+    if (mobileQuery.matches && heroSection && 'IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(entries => {
+        floatingContact.classList.toggle('is-before-hero', entries.some(entry => entry.isIntersecting));
+      }, { threshold: 0.08 });
+      heroObserver.observe(heroSection);
+    } else {
+      floatingContact.classList.remove('is-before-hero');
+    }
+    if (contactSection && 'IntersectionObserver' in window) {
+      const contactObserver = new IntersectionObserver(entries => {
+        floatingContact.classList.toggle('is-obscured', entries.some(entry => entry.isIntersecting));
+      }, { threshold: 0.12 });
+      contactObserver.observe(contactSection);
+    }
+    mobileQuery.addEventListener?.('change', event => {
+      if (!event.matches) floatingContact.classList.remove('is-before-hero');
+      else if (heroSection && 'IntersectionObserver' in window) {
+        floatingContact.classList.toggle('is-before-hero', heroSection.getBoundingClientRect().bottom > 0);
+      }
+    });
   }
 })();
