@@ -56,3 +56,13 @@ This version applies a mobile-focused refinement while retaining the established
 Upload the contents of this folder to the root of the `Omar-Osama-Ali/Waleed-Soliman` repository and publish from the existing GitHub Pages branch. The canonical URL and sitemap already use the current public GitHub Pages URL.
 
 The code has been syntax-checked and statically audited. Real-device testing on physical Android and iOS devices remains a final deployment QA step.
+
+## Mobile-first refinement (December 2026)
+
+- Mobile hero now presents Waleed's name and professional portrait side by side, with a compact title, introduction and primary portfolio action. The desktop hero composition is unchanged.
+- The hero availability badge is not present; the existing contact-section availability statement remains part of the supplied content.
+- Mobile portfolio disclosure now starts with exactly three matching projects. “SHOW MORE PROJECTS” reveals the remaining matching projects and “SHOW LESS” collapses them. Filters reset the disclosure state; desktop continues to show all projects.
+- Mobile navigation uses theme-aware surfaces and readable contrast in both dark and light themes.
+- Existing project links, titles, descriptions, categories, theme persistence and social metadata are retained.
+
+Browser automation was not available during this build, so the viewport and real-device interaction checks still need to be completed on deployed mobile browsers.

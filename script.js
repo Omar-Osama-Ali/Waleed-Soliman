@@ -92,7 +92,7 @@
     projects.forEach(project => {
       const matches = matching.includes(project);
       const position = matching.indexOf(project);
-      const collapsed = mobileQuery.matches && !expanded && position >= 6;
+      const collapsed = mobileQuery.matches && !expanded && position >= 3;
       project.hidden = !matches || collapsed;
     });
     if (moreButton) {
@@ -100,8 +100,8 @@
       moreButton.hidden = !canExpand;
       moreButton.setAttribute('aria-expanded', String(expanded));
       moreButton.innerHTML = expanded
-        ? 'Show fewer projects <span aria-hidden="true">↑</span>'
-        : `View all ${matching.length} projects <span aria-hidden="true">↓</span>`;
+        ? 'SHOW LESS <span aria-hidden="true">↑</span>'
+        : 'SHOW MORE PROJECTS <span aria-hidden="true">↓</span>';
     }
   }
 
