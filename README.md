@@ -25,3 +25,34 @@ No backend, form, analytics, tracking or database is included.
 - Cookie consent, privacy/terms/refund pages, authentication, database security, rate limiting and form states are intentionally not implemented: this static portfolio does not collect data, sell products, use accounts, or submit forms.
 - No UTM tracking or third-party analytics are added.
 - Before deployment, replace the sitemap placeholder with the real public URL. Do not publish with `YOUR-PUBLISHED-DOMAIN` unchanged.
+
+
+## Mobile refinement package — 02 Dec 2026
+
+This version applies a mobile-focused refinement while retaining the established desktop layout and visual identity.
+
+### Included updates
+
+- Removed the Hero availability indicator and its reserved spacing.
+- Replaced the theme text control with centered Sun/Moon SVG icons; on mobile the control sits in the header beside the menu button.
+- Rebuilt the mobile menu as an opaque, theme-aware panel with readable contrast, outside-click close, Escape close, and body-scroll locking.
+- Added a mobile-only progressive portfolio reveal. Six projects are initially shown; the remaining projects can be revealed. All 24 project links remain in the HTML and are visible on desktop.
+- Kept the existing portfolio category filters and made the filter rail horizontally scrollable without page overflow.
+- Improved mobile hero typography, portrait aspect ratio, process sequence, contact layout, safe-area spacing, and floating WhatsApp behavior.
+- Converted the portrait to WebP for the Hero and preloaded it. The original PNG is retained in `assets/` as the source image.
+- Added a 1200 × 630 Open Graph / Twitter sharing image and completed social metadata.
+- Updated canonical URL, robots.txt, and sitemap.xml for the GitHub Pages address.
+
+### Files
+
+- `index.html` — semantic page content and metadata
+- `styles.css` — original desktop styling plus mobile-only overrides
+- `script.js` — theme, mobile navigation, filters, progressive project reveal, scroll progress
+- `assets/waleed-soliman-portrait.webp` — optimized Hero portrait
+- `assets/og-waleed.jpg` — 1200 × 630 social sharing image
+
+### Deployment
+
+Upload the contents of this folder to the root of the `Omar-Osama-Ali/Waleed-Soliman` repository and publish from the existing GitHub Pages branch. The canonical URL and sitemap already use the current public GitHub Pages URL.
+
+The code has been syntax-checked and statically audited. Real-device testing on physical Android and iOS devices remains a final deployment QA step.

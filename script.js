@@ -1,5 +1,160 @@
-const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('.primary-nav');menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));menuButton.setAttribute('aria-label',open?'Open navigation':'Close navigation');nav.classList.toggle('open',!open)});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation')}));document.querySelectorAll('.filter-btn').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(item=>{item.classList.remove('active');item.setAttribute('aria-pressed','false')});button.classList.add('active');button.setAttribute('aria-pressed','true');const filter=button.dataset.filter;document.querySelectorAll('.project').forEach(project=>{project.hidden=filter!=='all'&&project.dataset.category!==filter})}));const progress=document.querySelector('.scroll-progress');window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%'},{passive:true});document.getElementById('year').textContent=new Date().getFullYear();
-const themeButton=document.querySelector('.theme-toggle');
-const savedTheme=localStorage.getItem('waleed-theme');
-if(savedTheme==='light'){document.body.classList.add('light-theme');themeButton.setAttribute('aria-pressed','true');themeButton.setAttribute('aria-label','Switch to dark theme')}
-themeButton.addEventListener('click',()=>{const light=document.body.classList.toggle('light-theme');localStorage.setItem('waleed-theme',light?'light':'dark');themeButton.setAttribute('aria-pressed',String(light));themeButton.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeButton.querySelector('span').textContent=light?'Light':'Dark'});
+(() => {
+  'use strict';
+
+  const body = document.body;
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#primary-nav');
+  const themeButton = document.querySelector('.theme-toggle');
+  const progress = document.querySelector('.scroll-progress');
+  const projectGrid = document.querySelector('#project-grid');
+  const moreButton = document.querySelector('#projects-more');
+  const projects = [...document.querySelectorAll('.project')];
+  const filters = [...document.querySelectorAll('.filter-btn')];
+  const mobileQuery = window.matchMedia('(max-width: 650px)');
+  const header = document.querySelector('.site-header');
+  const navCta = nav?.querySelector('.nav-cta');
+  function placeThemeControl(isMobile) {
+    if (!themeButton || !header || !nav) return;
+    if (isMobile) header.insertBefore(themeButton, menuButton);
+    else nav.insertBefore(themeButton, navCta || null);
+  }
+  placeThemeControl(mobileQuery.matches);
+  mobileQuery.addEventListener?.('change', event => placeThemeControl(event.matches));
+  let expanded = false;
+  let currentFilter = 'all';
+  let savedScrollY = 0;
+
+  // Mobile navigation: opaque theme-aware panel, scroll lock, outside click and Escape support.
+  function setMenu(open) {
+    if (!menuButton || !nav) return;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    nav.classList.toggle('open', open);
+    if (open) {
+      savedScrollY = window.scrollY;
+      body.classList.add('menu-open');
+      body.style.position = 'fixed';
+      body.style.top = `-${savedScrollY}px`;
+      body.style.width = '100%';
+    } else {
+      body.classList.remove('menu-open');
+      body.style.position = '';
+      body.style.top = '';
+      body.style.width = '';
+      window.scrollTo(0, savedScrollY);
+    }
+  }
+
+  menuButton?.addEventListener('click', () => {
+    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('pointerdown', event => {
+    if (menuButton?.getAttribute('aria-expanded') === 'true' &&
+        !nav.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  mobileQuery.addEventListener?.('change', event => { if (!event.matches && menuButton?.getAttribute('aria-expanded') === 'true') setMenu(false); });
+
+  // Theme preference: saved choice wins; otherwise use the device preference.
+  function applyTheme(theme, persist = false) {
+    const light = theme === 'light';
+    body.classList.toggle('light-theme', light);
+    document.documentElement.style.colorScheme = light ? 'light' : 'dark';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f2f1ec' : '#17191d');
+    themeButton?.setAttribute('aria-pressed', String(light));
+    themeButton?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    themeButton?.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
+    const themeLabel = themeButton?.querySelector('.theme-label');
+    if (themeLabel) themeLabel.textContent = light ? 'Light' : 'Dark';
+    if (persist) {
+      try { localStorage.setItem('waleed-theme', light ? 'light' : 'dark'); } catch (_) { /* Storage may be unavailable. */ }
+    }
+  }
+  let initialTheme = 'dark';
+  try {
+    const saved = localStorage.getItem('waleed-theme');
+    initialTheme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  } catch (_) { /* Use the default dark theme. */ }
+  applyTheme(initialTheme);
+  themeButton?.addEventListener('click', () => {
+    applyTheme(body.classList.contains('light-theme') ? 'dark' : 'light', true);
+  });
+
+  // Portfolio filters and progressive disclosure. All 24 links remain in the DOM.
+  function renderProjects() {
+    const matching = projects.filter(project => currentFilter === 'all' || project.dataset.category === currentFilter);
+    projects.forEach(project => {
+      const matches = matching.includes(project);
+      const position = matching.indexOf(project);
+      const collapsed = mobileQuery.matches && !expanded && position >= 6;
+      project.hidden = !matches || collapsed;
+    });
+    if (moreButton) {
+      const canExpand = mobileQuery.matches && matching.length > 6;
+      moreButton.hidden = !canExpand;
+      moreButton.setAttribute('aria-expanded', String(expanded));
+      moreButton.innerHTML = expanded
+        ? 'Show fewer projects <span aria-hidden="true">↑</span>'
+        : `View all ${matching.length} projects <span aria-hidden="true">↓</span>`;
+    }
+  }
+
+  filters.forEach(button => button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter || 'all';
+    expanded = false;
+    filters.forEach(filter => {
+      const active = filter === button;
+      filter.classList.toggle('active', active);
+      filter.setAttribute('aria-pressed', String(active));
+    });
+    renderProjects();
+  }));
+  moreButton?.addEventListener('click', () => {
+    expanded = !expanded;
+    renderProjects();
+    moreButton.focus({ preventScroll: true });
+  });
+  mobileQuery.addEventListener?.('change', renderProjects);
+  renderProjects();
+
+  // Keep the filter rail usable without introducing page-level horizontal overflow.
+  const filterRail = document.querySelector('.filters');
+  filterRail?.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    const buttons = filters.filter(button => !button.hidden);
+    const index = buttons.indexOf(document.activeElement);
+    if (index < 0) return;
+    event.preventDefault();
+    buttons[(index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length].focus();
+  });
+
+  // Scroll progress and current year.
+  let scrollQueued = false;
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+      scrollQueued = false;
+    });
+  }, { passive: true });
+  const year = document.querySelector('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Avoid the floating contact control covering the main contact panel.
+  const floatingContact = document.querySelector('.floating-whatsapp');
+  const contactSection = document.querySelector('#contact');
+  if (floatingContact && contactSection && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      floatingContact.classList.toggle('is-obscured', entries.some(entry => entry.isIntersecting));
+    }, { threshold: 0.12 });
+    observer.observe(contactSection);
+  }
+})();

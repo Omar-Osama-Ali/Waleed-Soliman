@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace the example URL with the deployed canonical URL before publishing. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://YOUR-PUBLISHED-DOMAIN/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://omar-osama-ali.github.io/Waleed-Soliman/</loc><changefreq>monthly</changefreq></url>
+</urlset>
