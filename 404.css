@@ -1,1 +1,17 @@
- .error-page{min-height:72vh;padding-top:15vh}.error-page h1{font-size:clamp(70px,12vw,150px);margin:55px 0 25px}.error-page h1 span{color:var(--cyan)}.error-page p{color:#aeb2b1;margin-bottom:28px}@media(max-width:650px){.error-page{padding-top:12vh}.error-page h1{font-size:18vw}}
+.error-page {
+  min-height: 72vh;
+  padding-top: clamp(90px, 14vh, 140px);
+  padding-bottom: 90px;
+}
+.error-page h1 {
+  font-size: clamp(54px, 11vw, 136px);
+  margin: 40px 0 24px;
+}
+.error-page h1 span {
+  color: var(--accent);
+}
+.error-page p {
+  color: var(--text-secondary);
+  max-width: 44ch;
+  margin-bottom: 30px;
+}

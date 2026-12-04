@@ -6,13 +6,13 @@
   const nav = document.querySelector('#primary-nav');
   const themeButton = document.querySelector('.theme-toggle');
   const progress = document.querySelector('.scroll-progress');
-  const projectGrid = document.querySelector('#project-grid');
   const moreButton = document.querySelector('#projects-more');
   const projects = [...document.querySelectorAll('.project')];
   const filters = [...document.querySelectorAll('.filter-btn')];
   const mobileQuery = window.matchMedia('(max-width: 650px)');
   const header = document.querySelector('.site-header');
   const navCta = nav?.querySelector('.nav-cta');
+
   function placeThemeControl(isMobile) {
     if (!themeButton || !header || !nav) return;
     if (isMobile) header.insertBefore(themeButton, menuButton);
@@ -20,11 +20,11 @@
   }
   placeThemeControl(mobileQuery.matches);
   mobileQuery.addEventListener?.('change', event => placeThemeControl(event.matches));
+
   let expanded = false;
   let currentFilter = 'all';
   let savedScrollY = 0;
 
-  // Mobile navigation: opaque theme-aware panel, scroll lock, outside click and Escape support.
   function setMenu(open) {
     if (!menuButton || !nav) return;
     menuButton.setAttribute('aria-expanded', String(open));
@@ -51,7 +51,9 @@
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('pointerdown', event => {
     if (menuButton?.getAttribute('aria-expanded') === 'true' &&
-        !nav.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+        !nav.contains(event.target) && !menuButton.contains(event.target)) {
+      setMenu(false);
+    }
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
@@ -59,35 +61,57 @@
       menuButton.focus();
     }
   });
-  mobileQuery.addEventListener?.('change', event => { if (!event.matches && menuButton?.getAttribute('aria-expanded') === 'true') setMenu(false); });
+  mobileQuery.addEventListener?.('change', event => {
+    if (!event.matches && menuButton?.getAttribute('aria-expanded') === 'true') setMenu(false);
+  });
 
-  // Theme preference: saved choice wins; otherwise use the device preference.
   function applyTheme(theme, persist = false) {
     const light = theme === 'light';
     body.classList.toggle('light-theme', light);
     document.documentElement.style.colorScheme = light ? 'light' : 'dark';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f2f1ec' : '#17191d');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f3f2ed' : '#17191d');
     themeButton?.setAttribute('aria-pressed', String(light));
     themeButton?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
     themeButton?.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
     const themeLabel = themeButton?.querySelector('.theme-label');
     if (themeLabel) themeLabel.textContent = light ? 'Light' : 'Dark';
     if (persist) {
-      try { localStorage.setItem('waleed-theme', light ? 'light' : 'dark'); } catch (_) { /* Storage may be unavailable. */ }
+      try { localStorage.setItem('waleed-theme', light ? 'light' : 'dark'); } catch (_) {}
     }
   }
   let initialTheme = 'dark';
   try {
     const saved = localStorage.getItem('waleed-theme');
     initialTheme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  } catch (_) { /* Use the default dark theme. */ }
+  } catch (_) {}
   applyTheme(initialTheme);
   themeButton?.addEventListener('click', () => {
     applyTheme(body.classList.contains('light-theme') ? 'dark' : 'light', true);
   });
 
-  // Portfolio filters and progressive disclosure. All 24 links remain in the DOM.
+  const navLinks = [...(nav?.querySelectorAll('a[href^="#"]') || [])];
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach(link => {
+          const active = link.getAttribute('href') === id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    sections.forEach(sec => sectionObserver.observe(sec));
+  }
+
   function renderProjects() {
+    if (!projects.length) return;
     const matching = projects.filter(project => currentFilter === 'all' || project.dataset.category === currentFilter);
     projects.forEach(project => {
       const matches = matching.includes(project);
@@ -115,15 +139,16 @@
     });
     renderProjects();
   }));
+
   moreButton?.addEventListener('click', () => {
     expanded = !expanded;
     renderProjects();
     moreButton.focus({ preventScroll: true });
   });
+
   mobileQuery.addEventListener?.('change', renderProjects);
   renderProjects();
 
-  // Keep the filter rail usable without introducing page-level horizontal overflow.
   const filterRail = document.querySelector('.filters');
   filterRail?.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -134,21 +159,20 @@
     buttons[(index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length].focus();
   });
 
-  // Scroll progress and current year.
   let scrollQueued = false;
   window.addEventListener('scroll', () => {
     if (scrollQueued) return;
     scrollQueued = true;
     requestAnimationFrame(() => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+      if (progress) progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
       scrollQueued = false;
     });
   }, { passive: true });
+
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
 
-  // Avoid the floating contact control covering the main contact panel.
   const floatingContact = document.querySelector('.floating-whatsapp');
   const heroSection = document.querySelector('#home');
   const contactSection = document.querySelector('#contact');
@@ -169,7 +193,7 @@
     }
     mobileQuery.addEventListener?.('change', event => {
       if (!event.matches) floatingContact.classList.remove('is-before-hero');
-      else if (heroSection && 'IntersectionObserver' in window) {
+      else if (heroSection) {
         floatingContact.classList.toggle('is-before-hero', heroSection.getBoundingClientRect().bottom > 0);
       }
     });

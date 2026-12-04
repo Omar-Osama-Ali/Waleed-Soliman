@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17191d">
   <meta name="description" content="Waleed Soliman — Art Director and Digital Graphic Designer in Cairo, Egypt. 18+ years of experience in branding, advertising, editorial design and print production.">
   <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/waleed-soliman-portrait.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -33,132 +33,210 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
+
 <header class="site-header" id="top">
   <a class="wordmark" href="#home" aria-label="Waleed Soliman home">WALEED<span> SOLIMAN</span><i>.</i></a>
-  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span></span><span></span>
+  </button>
   <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-    <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#portfolio">Portfolio</a><a href="#experience">Process</a><a href="#contact">Contact</a>
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#experience">Process</a>
+    <a href="#contact">Contact</a>
     <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
       <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
       <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg>
       <span class="theme-label">Theme</span>
     </button>
-    <a class="nav-cta" href="mailto:waleedzero25@gmail.com">Let's work together <span>↗</span></a>
+    <a class="nav-cta" href="mailto:waleedzero25@gmail.com">Let's work together <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
+
 <main id="main">
-<section class="hero section-shell" id="home">
-  <div class="hero-copy">
-    <p class="hero-kicker">ART DIRECTION / GRAPHIC DESIGN / PRINT</p>
-    <h1>Ideas made<br><span>visible.</span></h1>
-    <h2 class="mobile-hero-name">WALEED<br><span>SOLIMAN.</span></h2>
-    <p class="mobile-hero-title">ART DIRECTOR &amp; DIGITAL GRAPHIC DESIGNER</p>
-    <div class="hero-bottom">
-      <p class="hero-intro">Waleed Soliman is an Art Director & Digital Graphic Designer shaping clear, purposeful visual communication — from the first concept to final production.</p>
-      <div class="hero-actions"><a class="button button-light" href="#portfolio">Explore selected work <b>↘</b></a><a class="text-link" href="#contact">Start a conversation <span>↗</span></a></div>
+  <section class="hero section-shell" id="home" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <p class="hero-kicker">ART DIRECTION / GRAPHIC DESIGN / PRINT</p>
+      <h1 id="hero-heading">
+        <span class="desktop-headline">Ideas made<br><em>visible.</em></span>
+        <span class="mobile-headline">WALEED<br><em>SOLIMAN.</em></span>
+      </h1>
+      <p class="mobile-hero-title">ART DIRECTOR &amp; DIGITAL GRAPHIC DESIGNER</p>
+      <div class="hero-bottom">
+        <p class="hero-intro">Waleed Soliman is an Art Director &amp; Digital Graphic Designer shaping clear, purposeful visual communication — from the first concept to final production.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#portfolio">Explore selected work <b aria-hidden="true">↘</b></a>
+          <a class="text-link" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="hero-visual">
-    <div class="portrait-frame"><img src="assets/waleed-soliman-portrait.webp" width="1080" height="1080" alt="Portrait of Waleed Soliman" fetchpriority="high" decoding="async"></div>
-    <div class="portrait-caption"><span>CAIRO, EGYPT · 18+ YEARS OF EXPERIENCE</span></div>
-    <div class="orbit orbit-cyan"></div><div class="orbit orbit-pink"></div><div class="hero-index">01 / CREATIVE PRACTICE</div>
-  </div>
-  <div class="hero-foot"><span>18+ YEARS OF EXPERIENCE</span><span>INDEPENDENT CREATIVE PROFESSIONAL</span><span>SCROLL TO EXPLORE ↓</span></div>
-</section>
 
-<section class="intro section-shell" id="about">
-  <div class="section-label"><span>01</span> / THE PERSON BEHIND THE WORK</div>
-  <div class="intro-grid">
-    <h2>Experience gives<br>ideas <em>precision.</em></h2>
-    <div class="intro-copy">
-      <p class="lead">I am Waleed Soliman, an Art Director and Digital Graphic Designer based in Cairo, Egypt, with more than 18 years of full-time experience in graphic design, desktop publishing and pre-press production.</p>
-      <p>My work spans branding, advertising, corporate identity, editorial design and print production. I manage the creative process from initial concepts through design development and final print preparation, with quality, consistency and attention to detail at every stage.</p>
-      <div class="intro-meta"><div><strong>18+</strong><span>YEARS IN DESIGN</span></div><div><strong>04</strong><span>CORE DISCIPLINES</span></div><div><strong>EG</strong><span>BASED IN CAIRO</span></div></div>
+    <div class="hero-visual">
+      <div class="portrait-frame">
+        <img src="assets/waleed-soliman-portrait.webp" width="1080" height="1080" alt="Portrait of Waleed Soliman, Art Director and Digital Graphic Designer" fetchpriority="high" decoding="async">
+      </div>
+      <div class="portrait-caption"><span>CAIRO, EGYPT · 18+ YEARS OF EXPERIENCE</span></div>
+      <div class="orbit orbit-cyan" aria-hidden="true"></div>
+      <div class="orbit orbit-pink" aria-hidden="true"></div>
+      <div class="hero-index" aria-hidden="true">01 / CREATIVE PRACTICE</div>
     </div>
-  </div>
-</section>
 
-<section class="expertise section-shell" id="expertise">
-  <div class="section-heading"><div class="section-label"><span>02</span> / WHAT I DO</div><h2>Creative thinking.<br><em>Production know-how.</em></h2></div>
-  <div class="expertise-list">
-    <article class="expertise-row"><span class="row-number">01</span><h3>Branding &<br>Corporate Identity</h3><p>Brand identity development<br>Logo design · Corporate stationery<br>Visual communication</p><span class="row-mark">↗</span></article>
-    <article class="expertise-row"><span class="row-number">02</span><h3>Advertising &<br>Marketing</h3><p>Advertising materials · Posters<br>Banners · Promotional materials<br>Campaign artwork</p><span class="row-mark">↗</span></article>
-    <article class="expertise-row"><span class="row-number">03</span><h3>Editorial &<br>Publication Design</h3><p>Brochures · Magazines · Catalogues<br>Manuals · Information leaflets<br>Report summaries</p><span class="row-mark">↗</span></article>
-    <article class="expertise-row"><span class="row-number">04</span><h3>Print &<br>Production</h3><p>Desktop publishing · Pre-press<br>Print preparation<br>Production quality control</p><span class="row-mark">↗</span></article>
-  </div>
-</section>
+    <div class="hero-foot" aria-hidden="true">
+      <span>18+ YEARS OF EXPERIENCE</span>
+      <span>INDEPENDENT CREATIVE PROFESSIONAL</span>
+      <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+  </section>
 
-<section class="portfolio section-shell" id="portfolio">
-  <div class="portfolio-top"><div><div class="section-label"><span>03</span> / SELECTED WORK</div><h2>A practice in<br><em>many formats.</em></h2></div><p>Selected projects from Waleed's Behance portfolio. Open a project to view its original presentation and imagery.</p></div>
-  <div class="filters" role="group" aria-label="Filter projects">
-    <button class="filter-btn active" data-filter="all" aria-pressed="true">All work <span>24</span></button>
-    <button class="filter-btn" data-filter="branding" aria-pressed="false">Branding</button>
-    <button class="filter-btn" data-filter="advertising" aria-pressed="false">Advertising</button>
-    <button class="filter-btn" data-filter="print" aria-pressed="false">Print & editorial</button>
-    <button class="filter-btn" data-filter="identity" aria-pressed="false">Identity</button>
-  </div>
-  <div class="project-grid" id="project-grid">
-    <a class="project project-featured" data-category="print" href="https://www.behance.net/gallery/224150131/A5-Book-Design" target="_blank" rel="noopener"><div class="project-art art-book"><span class="art-label">PUBLICATION / A5</span><div class="book-shape"><small>SELECTED<br>READING</small><b>A5</b><i>BOOK DESIGN</i></div><span class="art-side">01 — EDITORIAL</span></div><div class="project-info"><div><h3>A5 Book Design</h3><p>Book design · Editorial layout</p></div><span>↗</span></div></a>
-    <a class="project" data-category="branding" href="https://www.behance.net/gallery/169142033/Home-Food-Project" target="_blank" rel="noopener"><div class="project-art art-food"><span class="art-label">FOOD / VISUAL COMMUNICATION</span><div class="food-type">HOME<br><em>FOOD</em><small>PROJECT</small></div><span class="art-side">02 — BRANDING</span></div><div class="project-info"><div><h3>Home Food Project</h3><p>Branding · Visual communication</p></div><span>↗</span></div></a>
-    <a class="project" data-category="identity" href="https://www.behance.net/gallery/152477037/Dar-Al-Shifa-Clinic" target="_blank" rel="noopener"><div class="project-art art-clinic"><span class="art-label">HEALTHCARE / IDENTITY</span><div class="clinic-symbol">✳</div><div class="clinic-type">DAR AL-SHIFA<br><small>CLINIC</small></div><span class="art-side">03 — IDENTITY</span></div><div class="project-info"><div><h3>Dar Al-Shifa Clinic</h3><p>Corporate identity</p></div><span>↗</span></div></a>
-    <a class="project" data-category="print" href="https://www.behance.net/gallery/152474997/Desk-Calendar-2021" target="_blank" rel="noopener"><div class="project-art art-calendar"><span class="art-label">OBJECT / 2021</span><div class="calendar-sheet"><b>21</b><span>DESK<br>CALENDAR</span><small>JAN — DEC</small></div><span class="art-side">04 — PRINT</span></div><div class="project-info"><div><h3>Desk Calendar 2021</h3><p>Print design · Calendar</p></div><span>↗</span></div></a>
-    <a class="project" data-category="print" href="https://www.behance.net/gallery/152474783/Desk-Calendar-2022" target="_blank" rel="noopener"><div class="project-art art-calendar-two"><span class="art-label">OBJECT / 2022</span><div class="calendar-sheet"><b>22</b><span>DESK<br>CALENDAR</span><small>JAN — DEC</small></div><span class="art-side">05 — PRINT</span></div><div class="project-info"><div><h3>Desk Calendar 2022</h3><p>Print design · Calendar</p></div><span>↗</span></div></a>
-    <a class="project" data-category="branding" href="https://www.behance.net/gallery/152474541/Logofolio" target="_blank" rel="noopener"><div class="project-art art-logo"><span class="art-label">MARKS / SYMBOLS / SYSTEMS</span><div class="logo-wall"><b>W.</b><b>◒</b><b>✳</b><b>△</b><b>◈</b><b>∞</b></div><span class="art-side">06 — LOGOFOLIO</span></div><div class="project-info"><div><h3>Logofolio</h3><p>Logo design · Identity</p></div><span>↗</span></div></a>
-    <a class="project" data-category="identity" href="https://www.behance.net/gallery/152474325/Tasaheel-Information-Electronic-Co" target="_blank" rel="noopener"><div class="project-art art-tasaheel"><span class="art-label">CORPORATE / INFORMATION</span><div class="tasaheel-type">TASAHEEL<span>+</span></div><small>INFORMATION ELECTRONIC CO.</small><span class="art-side">07 — IDENTITY</span></div><div class="project-info"><div><h3>Tasaheel Information Electronic Co.</h3><p>Corporate identity</p></div><span>↗</span></div></a>
-    <a class="project" data-category="identity" href="https://www.behance.net/gallery/152472031/Al-Azaim-Construction-Company" target="_blank" rel="noopener"><div class="project-art art-construction"><span class="art-label">BUILT ENVIRONMENT / BRAND</span><div class="aza"><b>A</b><span>AL AZAIM<br><small>CONSTRUCTION COMPANY</small></span></div><span class="art-side">08 — IDENTITY</span></div><div class="project-info"><div><h3>Al-Azaim Construction Company</h3><p>Corporate identity</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/152471547/Royal-International" target="_blank" rel="noopener"><div class="project-art art-royal"><span class="art-label">ROYAL / INTERNATIONAL</span><div class="royal-type">R<span>I</span></div><small>ROYAL INTERNATIONAL</small><span class="art-side">09 — CAMPAIGN</span></div><div class="project-info"><div><h3>Royal International</h3><p>Advertising · Visual design</p></div><span>↗</span></div></a>
-    <a class="project" data-category="print" href="https://www.behance.net/gallery/152470847/Kuwait-International-Airport-Magazine" target="_blank" rel="noopener"><div class="project-art art-magazine"><span class="art-label">TRAVEL / PUBLICATION</span><div class="magazine-cover"><small>KUWAIT INTERNATIONAL AIRPORT</small><b>THE<br>JOURNEY</b><i>MAGAZINE</i></div><span class="art-side">10 — EDITORIAL</span></div><div class="project-info"><div><h3>Kuwait International Airport Magazine</h3><p>Magazine · Editorial design</p></div><span>↗</span></div></a>
-    <a class="project" data-category="print" href="https://www.behance.net/gallery/152470035/Diyar-Kuwait" target="_blank" rel="noopener"><div class="project-art art-diyar"><span class="art-label">DIAR / KUWAIT</span><div class="diyar-type">DI<span>Y</span>AR</div><small>VISUAL COMMUNICATION</small><span class="art-side">11 — DESIGN</span></div><div class="project-info"><div><h3>Diyar Kuwait</h3><p>Graphic design · Print</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/66915433/M-Salah-Russia-2018" target="_blank" rel="noopener"><div class="project-art art-football"><span class="art-label">SPORT / 2018</span><div class="salah-type">M.<br><span>SALAH</span></div><small>RUSSIA 2018</small><span class="art-side">12 — POSTER</span></div><div class="project-info"><div><h3>M. Salah — Russia 2018</h3><p>Sports poster · Advertising</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/42296613/Adobe-After-Effects-showreel-Elections-2017" target="_blank" rel="noopener"><div class="project-art art-motion"><span class="art-label">MOTION / 2017</span><div class="motion-type">ELECTION<br><em>SHOWREEL</em></div><span class="art-side">13 — MOTION</span></div><div class="project-info"><div><h3>Election 2017 Showreel</h3><p>Motion graphics · Showreel</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/30424527/Aid-Card-3dia" target="_blank" rel="noopener"><div class="project-art art-aid"><span class="art-label">CAMPAIGN / AID CARD</span><div class="aid-type">عيد<br><small>مبارك</small></div><span class="art-side">14 — CAMPAIGN</span></div><div class="project-info"><div><h3>Aid Card 3dia</h3><p>Promotional design</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/30423891/Poster-for-Kuwait-Medical-Conference-and-Exhibition" target="_blank" rel="noopener"><div class="project-art art-medical"><span class="art-label">MEDICAL / CONFERENCE</span><div class="medical-type">MED<br><b>FORUM</b></div><span class="art-side">15 — POSTER</span></div><div class="project-info"><div><h3>Kuwait Medical Conference & Exhibition</h3><p>Poster · Event communication</p></div><span>↗</span></div></a>
-    <a class="project" data-category="identity" href="https://www.behance.net/gallery/30423731/Police-Shield" target="_blank" rel="noopener"><div class="project-art art-shield"><span class="art-label">SYMBOL / EMBLEM</span><div class="shield-shape">✦<small>POLICE<br>SHIELD</small></div><span class="art-side">16 — EMBLEM</span></div><div class="project-info"><div><h3>Police Shield</h3><p>Emblem design</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/16883695/Quran-Posters" target="_blank" rel="noopener"><div class="project-art art-quran"><span class="art-label">POSTER / TYPOGRAPHY</span><div class="quran-type">اقرأ</div><small>QURAN POSTERS</small><span class="art-side">17 — POSTER</span></div><div class="project-info"><div><h3>Quran Posters</h3><p>Poster design</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/16883587/Kuwait-Poster" target="_blank" rel="noopener"><div class="project-art art-kuwait"><span class="art-label">KUWAIT / POSTER</span><div class="kuwait-type">KUWAIT<span>∞</span></div><span class="art-side">18 — POSTER</span></div><div class="project-info"><div><h3>Kuwait Poster</h3><p>Poster design</p></div><span>↗</span></div></a>
-    <a class="project" data-category="print" href="https://www.behance.net/gallery/16883079/Descktop-Calendar" target="_blank" rel="noopener"><div class="project-art art-desktop"><span class="art-label">DESK OBJECT / CALENDAR</span><div class="desk-type">12<span>MONTHS</span></div><span class="art-side">19 — PRINT</span></div><div class="project-info"><div><h3>Desktop Calendar</h3><p>Print design · Calendar</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/16880251/Neq9a-Menu-Flayer" target="_blank" rel="noopener"><div class="project-art art-menu"><span class="art-label">HOSPITALITY / MENU</span><div class="menu-type">MENU<span>№ 09</span></div><span class="art-side">20 — PROMOTION</span></div><div class="project-info"><div><h3>Neq9a Menu Flyer</h3><p>Promotional print</p></div><span>↗</span></div></a>
-    <a class="project" data-category="branding" href="https://www.behance.net/gallery/16880009/Logo-Collection-2" target="_blank" rel="noopener"><div class="project-art art-collection"><span class="art-label">LOGO COLLECTION / 02</span><div class="collection-type">LOGO<br>STUDIES.</div><span class="art-side">21 — BRANDING</span></div><div class="project-info"><div><h3>Logo Collection 2</h3><p>Logo design · Branding</p></div><span>↗</span></div></a>
-    <a class="project" data-category="branding" href="https://www.behance.net/gallery/16879477/Logofolio-Collection" target="_blank" rel="noopener"><div class="project-art art-folio"><span class="art-label">LOGOFOLIO / COLLECTION</span><div class="folio-type">FORM<br>FOLLOWS<br><em>IDEA.</em></div><span class="art-side">22 — BRANDING</span></div><div class="project-info"><div><h3>Logofolio Collection</h3><p>Logo design · Identity</p></div><span>↗</span></div></a>
-    <a class="project" data-category="advertising" href="https://www.behance.net/gallery/15310417/Cars-WorkShop-Photography" target="_blank" rel="noopener"><div class="project-art art-cars"><span class="art-label">AUTOMOTIVE / PHOTOGRAPHY</span><div class="cars-type">MOTION<br>IN <em>METAL.</em></div><span class="art-side">23 — PHOTOGRAPHY</span></div><div class="project-info"><div><h3>Cars Workshop Photography</h3><p>Photography</p></div><span>↗</span></div></a>
-    <a class="project" data-category="branding" href="https://www.behance.net/gallery/15230089/_" target="_blank" rel="noopener"><div class="project-art art-untitled"><span class="art-label">SELECTED GRAPHIC WORK</span><div class="untitled-type">FORM<br>& FUNCTION</div><span class="art-side">24 — GRAPHIC DESIGN</span></div><div class="project-info"><div><h3>Untitled Project</h3><p>Graphic design</p></div><span>↗</span></div></a>
-  </div>
-  <button class="projects-more" id="projects-more" type="button" aria-expanded="false" aria-controls="project-grid">SHOW MORE PROJECTS <span aria-hidden="true">↓</span></button>
-  <div class="portfolio-end"><span>24 PROJECT LINKS / SELECTED FROM BEHANCE</span><a class="button button-outline" href="https://www.behance.net/waleedzero" target="_blank" rel="noopener">View full Behance profile <b>↗</b></a></div>
-</section>
+  <section class="intro section-shell" id="about" aria-labelledby="about-heading">
+    <div class="section-label"><span>01</span> / THE PERSON BEHIND THE WORK</div>
+    <div class="intro-grid">
+      <h2 id="about-heading">Experience gives<br>ideas <em>precision.</em></h2>
+      <div class="intro-copy">
+        <p class="lead">I am Waleed Soliman, an Art Director and Digital Graphic Designer based in Cairo, Egypt, with more than 18 years of full-time experience in graphic design, desktop publishing and pre-press production.</p>
+        <p>My work spans branding, advertising, corporate identity, editorial design and print production. I manage the creative process from initial concepts through design development and final print preparation, with quality, consistency and attention to detail at every stage.</p>
+        <div class="intro-meta">
+          <div><strong>18+</strong><span>YEARS IN DESIGN</span></div>
+          <div><strong>04</strong><span>CORE DISCIPLINES</span></div>
+          <div><strong>EG</strong><span>BASED IN CAIRO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="process section-shell" id="experience">
-  <div class="section-label"><span>04</span> / THE WAY I WORK</div>
-  <div class="process-heading"><h2>From first thought<br>to <em>final print.</em></h2><p>Creative direction is more than a strong idea. It is the discipline of carrying that idea through every stage until it works in the real world.</p></div>
-  <div class="process-steps">
-    <article><span>01 / LISTEN</span><h3>Concept<br>development</h3><p>Understanding the brief, audience and objectives, then establishing a clear creative direction.</p></article>
-    <article><span>02 / EXPLORE</span><h3>Creative<br>development</h3><p>Turning the initial direction into visual ideas and effective communication.</p></article>
-    <article><span>03 / RESOLVE</span><h3>Design &<br>refinement</h3><p>Developing the selected concept, refining details and building consistency across materials.</p></article>
-    <article><span>04 / DELIVER</span><h3>Pre-press &<br>production</h3><p>Preparing, checking and finalizing artwork for professional printing and production.</p></article>
-  </div>
-</section>
+  <section class="expertise section-shell" id="expertise" aria-labelledby="expertise-heading">
+    <div class="section-heading">
+      <div class="section-label"><span>02</span> / WHAT I DO</div>
+      <h2 id="expertise-heading">Creative thinking.<br><em>Production know-how.</em></h2>
+    </div>
+    <div class="expertise-list">
+      <article class="expertise-row"><span class="row-number">01</span><h3>Branding &amp;<br>Corporate Identity</h3><p>Brand identity development<br>Logo design · Corporate stationery<br>Visual communication</p><span class="row-mark" aria-hidden="true">↗</span></article>
+      <article class="expertise-row"><span class="row-number">02</span><h3>Advertising &amp;<br>Marketing</h3><p>Advertising materials · Posters<br>Banners · Promotional materials<br>Campaign artwork</p><span class="row-mark" aria-hidden="true">↗</span></article>
+      <article class="expertise-row"><span class="row-number">03</span><h3>Editorial &amp;<br>Publication Design</h3><p>Brochures · Magazines · Catalogues<br>Manuals · Information leaflets<br>Report summaries</p><span class="row-mark" aria-hidden="true">↗</span></article>
+      <article class="expertise-row"><span class="row-number">04</span><h3>Print &amp;<br>Production</h3><p>Desktop publishing · Pre-press<br>Print preparation<br>Production quality control</p><span class="row-mark" aria-hidden="true">↗</span></article>
+    </div>
+  </section>
 
-<section class="strengths section-shell">
-  <div class="section-label"><span>05</span> / WORKING PRINCIPLES</div>
-  <div class="strengths-grid"><h2>Good work is<br><em>thoughtful work.</em></h2><div class="strengths-copy"><p>Self-motivated and hard-working, with a strong attention to detail and the ability to work independently or as part of a team.</p><p>Adaptable to new environments and quick to learn new skills. Experienced in writing and editing advertising materials and software manuals, alongside hands-on design and production work.</p><div class="strength-tags"><span>Attention to detail</span><span>Team collaboration</span><span>Adaptability</span><span>Writing & editing</span><span>End-to-end production</span></div></div></div>
-</section>
+  <section class="portfolio section-shell" id="portfolio" aria-labelledby="portfolio-heading">
+    <div class="portfolio-top">
+      <div>
+        <div class="section-label"><span>03</span> / SELECTED WORK</div>
+        <h2 id="portfolio-heading">A practice in<br><em>many formats.</em></h2>
+      </div>
+      <p>Selected projects from Waleed's Behance portfolio. Open a project to view its original presentation and imagery.</p>
+    </div>
 
-<section class="contact section-shell" id="contact">
-  <div class="contact-top"><div class="section-label"><span>06</span> / LET'S CONNECT</div><div class="availability-large"><span class="availability-dot"></span> OPEN TO FREELANCE & FULL-TIME</div></div>
-  <h2>Have a project<br>in <em>mind?</em></h2>
-  <div class="contact-bottom"><p>Looking for an experienced creative professional for your next project or a full-time opportunity? Let's connect and discuss what we can make together.</p><a class="contact-cta" href="https://wa.me/201066563361" target="_blank" rel="noopener">Let's talk <span>↗</span></a></div>
-  <div class="contact-details">
-    <a href="https://wa.me/201066563361" target="_blank" rel="noopener"><small>WHATSAPP / PHONE</small><b>+20 10 6656 6361</b><span>Start a conversation ↗</span></a>
-    <a href="mailto:waleedzero25@gmail.com"><small>EMAIL</small><b>waleedzero25@gmail.com</b><span>Send an email ↗</span></a>
-    <a href="https://www.behance.net/waleedzero" target="_blank" rel="noopener"><small>PORTFOLIO</small><b>Behance / waleedzero</b><span>View more work ↗</span></a>
-    <div><small>LOCATION</small><b>Cairo, Egypt</b><span>Available remotely</span></div>
-  </div>
-</section>
+    <div class="filters" role="group" aria-label="Filter projects by discipline">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All work <span>24</span></button>
+      <button class="filter-btn" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+      <button class="filter-btn" type="button" data-filter="advertising" aria-pressed="false">Advertising</button>
+      <button class="filter-btn" type="button" data-filter="print" aria-pressed="false">Print &amp; editorial</button>
+      <button class="filter-btn" type="button" data-filter="identity" aria-pressed="false">Identity</button>
+    </div>
+
+    <div class="project-grid" id="project-grid">
+      <a class="project project-featured" data-category="print" href="https://www.behance.net/gallery/224150131/A5-Book-Design" target="_blank" rel="noopener noreferrer"><div class="project-art art-book"><span class="art-label">PUBLICATION / A5</span><div class="book-shape"><small>SELECTED<br>READING</small><b>A5</b><i>BOOK DESIGN</i></div><span class="art-side">01 — EDITORIAL</span></div><div class="project-info"><div><h3>A5 Book Design</h3><p>Book design · Editorial layout</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="branding" href="https://www.behance.net/gallery/169142033/Home-Food-Project" target="_blank" rel="noopener noreferrer"><div class="project-art art-food"><span class="art-label">FOOD / VISUAL COMMUNICATION</span><div class="food-type">HOME<br><em>FOOD</em><small>PROJECT</small></div><span class="art-side">02 — BRANDING</span></div><div class="project-info"><div><h3>Home Food Project</h3><p>Branding · Visual communication</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="identity" href="https://www.behance.net/gallery/152477037/Dar-Al-Shifa-Clinic" target="_blank" rel="noopener noreferrer"><div class="project-art art-clinic"><span class="art-label">HEALTHCARE / IDENTITY</span><div class="clinic-symbol">✳</div><div class="clinic-type">DAR AL-SHIFA<br><small>CLINIC</small></div><span class="art-side">03 — IDENTITY</span></div><div class="project-info"><div><h3>Dar Al-Shifa Clinic</h3><p>Corporate identity</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="print" href="https://www.behance.net/gallery/152474997/Desk-Calendar-2021" target="_blank" rel="noopener noreferrer"><div class="project-art art-calendar"><span class="art-label">OBJECT / 2021</span><div class="calendar-sheet"><b>21</b><span>DESK<br>CALENDAR</span><small>JAN — DEC</small></div><span class="art-side">04 — PRINT</span></div><div class="project-info"><div><h3>Desk Calendar 2021</h3><p>Print design · Calendar</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="print" href="https://www.behance.net/gallery/152474783/Desk-Calendar-2022" target="_blank" rel="noopener noreferrer"><div class="project-art art-calendar-two"><span class="art-label">OBJECT / 2022</span><div class="calendar-sheet"><b>22</b><span>DESK<br>CALENDAR</span><small>JAN — DEC</small></div><span class="art-side">05 — PRINT</span></div><div class="project-info"><div><h3>Desk Calendar 2022</h3><p>Print design · Calendar</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="branding" href="https://www.behance.net/gallery/152474541/Logofolio" target="_blank" rel="noopener noreferrer"><div class="project-art art-logo"><span class="art-label">MARKS / SYMBOLS / SYSTEMS</span><div class="logo-wall"><b>W.</b><b>◒</b><b>✳</b><b>△</b><b>◈</b><b>∞</b></div><span class="art-side">06 — LOGOFOLIO</span></div><div class="project-info"><div><h3>Logofolio</h3><p>Logo design · Identity</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="identity" href="https://www.behance.net/gallery/152474325/Tasaheel-Information-Electronic-Co" target="_blank" rel="noopener noreferrer"><div class="project-art art-tasaheel"><span class="art-label">CORPORATE / INFORMATION</span><div class="tasaheel-type">TASAHEEL<span>+</span></div><small>INFORMATION ELECTRONIC CO.</small><span class="art-side">07 — IDENTITY</span></div><div class="project-info"><div><h3>Tasaheel Information Electronic Co.</h3><p>Corporate identity</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="identity" href="https://www.behance.net/gallery/152472031/Al-Azaim-Construction-Company" target="_blank" rel="noopener noreferrer"><div class="project-art art-construction"><span class="art-label">BUILT ENVIRONMENT / BRAND</span><div class="aza"><b>A</b><span>AL AZAIM<br><small>CONSTRUCTION COMPANY</small></span></div><span class="art-side">08 — IDENTITY</span></div><div class="project-info"><div><h3>Al-Azaim Construction Company</h3><p>Corporate identity</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/152471547/Royal-International" target="_blank" rel="noopener noreferrer"><div class="project-art art-royal"><span class="art-label">ROYAL / INTERNATIONAL</span><div class="royal-type">R<span>I</span></div><small>ROYAL INTERNATIONAL</small><span class="art-side">09 — CAMPAIGN</span></div><div class="project-info"><div><h3>Royal International</h3><p>Advertising · Visual design</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="print" href="https://www.behance.net/gallery/152470847/Kuwait-International-Airport-Magazine" target="_blank" rel="noopener noreferrer"><div class="project-art art-magazine"><span class="art-label">TRAVEL / PUBLICATION</span><div class="magazine-cover"><small>KUWAIT INTERNATIONAL AIRPORT</small><b>THE<br>JOURNEY</b><i>MAGAZINE</i></div><span class="art-side">10 — EDITORIAL</span></div><div class="project-info"><div><h3>Kuwait International Airport Magazine</h3><p>Magazine · Editorial design</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="print" href="https://www.behance.net/gallery/152470035/Diyar-Kuwait" target="_blank" rel="noopener noreferrer"><div class="project-art art-diyar"><span class="art-label">DIAR / KUWAIT</span><div class="diyar-type">DI<span>Y</span>AR</div><small>VISUAL COMMUNICATION</small><span class="art-side">11 — DESIGN</span></div><div class="project-info"><div><h3>Diyar Kuwait</h3><p>Graphic design · Print</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/66915433/M-Salah-Russia-2018" target="_blank" rel="noopener noreferrer"><div class="project-art art-football"><span class="art-label">SPORT / 2018</span><div class="salah-type">M.<br><span>SALAH</span></div><small>RUSSIA 2018</small><span class="art-side">12 — POSTER</span></div><div class="project-info"><div><h3>M. Salah — Russia 2018</h3><p>Sports poster · Advertising</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/42296613/Adobe-After-Effects-showreel-Elections-2017" target="_blank" rel="noopener noreferrer"><div class="project-art art-motion"><span class="art-label">MOTION / 2017</span><div class="motion-type">ELECTION<br><em>SHOWREEL</em></div><span class="art-side">13 — MOTION</span></div><div class="project-info"><div><h3>Election 2017 Showreel</h3><p>Motion graphics · Showreel</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/30424527/Aid-Card-3dia" target="_blank" rel="noopener noreferrer"><div class="project-art art-aid"><span class="art-label">CAMPAIGN / AID CARD</span><div class="aid-type">عيد<br><small>مبارك</small></div><span class="art-side">14 — CAMPAIGN</span></div><div class="project-info"><div><h3>Aid Card 3dia</h3><p>Promotional design</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/30423891/Poster-for-Kuwait-Medical-Conference-and-Exhibition" target="_blank" rel="noopener noreferrer"><div class="project-art art-medical"><span class="art-label">MEDICAL / CONFERENCE</span><div class="medical-type">MED<br><b>FORUM</b></div><span class="art-side">15 — POSTER</span></div><div class="project-info"><div><h3>Kuwait Medical Conference &amp; Exhibition</h3><p>Poster · Event communication</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="identity" href="https://www.behance.net/gallery/30423731/Police-Shield" target="_blank" rel="noopener noreferrer"><div class="project-art art-shield"><span class="art-label">SYMBOL / EMBLEM</span><div class="shield-shape">✦<small>POLICE<br>SHIELD</small></div><span class="art-side">16 — EMBLEM</span></div><div class="project-info"><div><h3>Police Shield</h3><p>Emblem design</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/16883695/Quran-Posters" target="_blank" rel="noopener noreferrer"><div class="project-art art-quran"><span class="art-label">POSTER / TYPOGRAPHY</span><div class="quran-type">اقرأ</div><small>QURAN POSTERS</small><span class="art-side">17 — POSTER</span></div><div class="project-info"><div><h3>Quran Posters</h3><p>Poster design</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/16883587/Kuwait-Poster" target="_blank" rel="noopener noreferrer"><div class="project-art art-kuwait"><span class="art-label">KUWAIT / POSTER</span><div class="kuwait-type">KUWAIT<span>∞</span></div><span class="art-side">18 — POSTER</span></div><div class="project-info"><div><h3>Kuwait Poster</h3><p>Poster design</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="print" href="https://www.behance.net/gallery/16883079/Descktop-Calendar" target="_blank" rel="noopener noreferrer"><div class="project-art art-desktop"><span class="art-label">DESK OBJECT / CALENDAR</span><div class="desk-type">12<span>MONTHS</span></div><span class="art-side">19 — PRINT</span></div><div class="project-info"><div><h3>Desktop Calendar</h3><p>Print design · Calendar</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/16880251/Neq9a-Menu-Flayer" target="_blank" rel="noopener noreferrer"><div class="project-art art-menu"><span class="art-label">HOSPITALITY / MENU</span><div class="menu-type">MENU<span>№ 09</span></div><span class="art-side">20 — PROMOTION</span></div><div class="project-info"><div><h3>Neq9a Menu Flyer</h3><p>Promotional print</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="branding" href="https://www.behance.net/gallery/16880009/Logo-Collection-2" target="_blank" rel="noopener noreferrer"><div class="project-art art-collection"><span class="art-label">LOGO COLLECTION / 02</span><div class="collection-type">LOGO<br>STUDIES.</div><span class="art-side">21 — BRANDING</span></div><div class="project-info"><div><h3>Logo Collection 2</h3><p>Logo design · Branding</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="branding" href="https://www.behance.net/gallery/16879477/Logofolio-Collection" target="_blank" rel="noopener noreferrer"><div class="project-art art-folio"><span class="art-label">LOGOFOLIO / COLLECTION</span><div class="folio-type">FORM<br>FOLLOWS<br><em>IDEA.</em></div><span class="art-side">22 — BRANDING</span></div><div class="project-info"><div><h3>Logofolio Collection</h3><p>Logo design · Identity</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="advertising" href="https://www.behance.net/gallery/15310417/Cars-WorkShop-Photography" target="_blank" rel="noopener noreferrer"><div class="project-art art-cars"><span class="art-label">AUTOMOTIVE / PHOTOGRAPHY</span><div class="cars-type">MOTION<br>IN <em>METAL.</em></div><span class="art-side">23 — PHOTOGRAPHY</span></div><div class="project-info"><div><h3>Cars Workshop Photography</h3><p>Photography</p></div><span aria-hidden="true">↗</span></div></a>
+      <a class="project" data-category="branding" href="https://www.behance.net/gallery/15230089/_" target="_blank" rel="noopener noreferrer"><div class="project-art art-untitled"><span class="art-label">SELECTED GRAPHIC WORK</span><div class="untitled-type">FORM<br>&amp; FUNCTION</div><span class="art-side">24 — GRAPHIC DESIGN</span></div><div class="project-info"><div><h3>Untitled Project</h3><p>Graphic design</p></div><span aria-hidden="true">↗</span></div></a>
+    </div>
+
+    <button class="projects-more" id="projects-more" type="button" aria-expanded="false" aria-controls="project-grid">SHOW MORE PROJECTS <span aria-hidden="true">↓</span></button>
+    <div class="portfolio-end">
+      <span>24 PROJECT LINKS / SELECTED FROM BEHANCE</span>
+      <a class="button button-outline" href="https://www.behance.net/waleedzero" target="_blank" rel="noopener noreferrer">View full Behance profile <b aria-hidden="true">↗</b></a>
+    </div>
+  </section>
+
+  <section class="process section-shell" id="experience" aria-labelledby="process-heading">
+    <div class="section-label"><span>04</span> / THE WAY I WORK</div>
+    <div class="process-heading">
+      <h2 id="process-heading">From first thought<br>to <em>final print.</em></h2>
+      <p>Creative direction is more than a strong idea. It is the discipline of carrying that idea through every stage until it works in the real world.</p>
+    </div>
+    <div class="process-steps">
+      <article><span>01 / LISTEN</span><h3>Concept<br>development</h3><p>Understanding the brief, audience and objectives, then establishing a clear creative direction.</p></article>
+      <article><span>02 / EXPLORE</span><h3>Creative<br>development</h3><p>Turning the initial direction into visual ideas and effective communication.</p></article>
+      <article><span>03 / RESOLVE</span><h3>Design &amp;<br>refinement</h3><p>Developing the selected concept, refining details and building consistency across materials.</p></article>
+      <article><span>04 / DELIVER</span><h3>Pre-press &amp;<br>production</h3><p>Preparing, checking and finalizing artwork for professional printing and production.</p></article>
+    </div>
+  </section>
+
+  <section class="strengths section-shell" aria-labelledby="strengths-heading">
+    <div class="section-label"><span>05</span> / WORKING PRINCIPLES</div>
+    <div class="strengths-grid">
+      <h2 id="strengths-heading">Good work is<br><em>thoughtful work.</em></h2>
+      <div class="strengths-copy">
+        <p>Self-motivated and hard-working, with a strong attention to detail and the ability to work independently or as part of a team.</p>
+        <p>Adaptable to new environments and quick to learn new skills. Experienced in writing and editing advertising materials and software manuals, alongside hands-on design and production work.</p>
+        <div class="strength-tags">
+          <span>Attention to detail</span>
+          <span>Team collaboration</span>
+          <span>Adaptability</span>
+          <span>Writing &amp; editing</span>
+          <span>End-to-end production</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section-shell" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-top">
+      <div class="section-label"><span>06</span> / LET'S CONNECT</div>
+      <div class="availability-large"><span class="availability-dot" aria-hidden="true"></span> OPEN TO FREELANCE &amp; FULL-TIME</div>
+    </div>
+    <h2 id="contact-heading">Have a project<br>in <em>mind?</em></h2>
+    <div class="contact-bottom">
+      <p>Looking for an experienced creative professional for your next project or a full-time opportunity? Let's connect and discuss what we can make together.</p>
+      <a class="contact-cta" href="https://wa.me/201066563361" target="_blank" rel="noopener noreferrer">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="contact-details">
+      <a href="https://wa.me/201066563361" target="_blank" rel="noopener noreferrer"><small>WHATSAPP / PHONE</small><b>+20 10 6656 6361</b><span>Start a conversation ↗</span></a>
+      <a href="mailto:waleedzero25@gmail.com"><small>EMAIL</small><b>waleedzero25@gmail.com</b><span>Send an email ↗</span></a>
+      <a href="https://www.behance.net/waleedzero" target="_blank" rel="noopener noreferrer"><small>PORTFOLIO</small><b>Behance / waleedzero</b><span>View more work ↗</span></a>
+      <div><small>LOCATION</small><b>Cairo, Egypt</b><span>Available remotely</span></div>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><a class="wordmark" href="#home">WALEED<span> SOLIMAN</span><i>.</i></a><p>Art Director & Digital Graphic Designer<br>Cairo, Egypt</p><div class="footer-links"><a href="https://www.behance.net/waleedzero" target="_blank" rel="noopener">Behance ↗</a><a href="https://wa.me/201066563361" target="_blank" rel="noopener">WhatsApp ↗</a><a href="mailto:waleedzero25@gmail.com">Email ↗</a></div><small>© <span id="year"></span> WALEED SOLIMAN. ALL RIGHTS RESERVED. <span class="updated">LAST UPDATED: <time id="last-updated" datetime="2026-12-02">02 DEC 2026</time></span></small><a class="back-top" href="#top" aria-label="Back to top">↑</a></footer>
-<a class="floating-whatsapp" href="https://wa.me/201066563361" target="_blank" rel="noopener" aria-label="Contact Waleed on WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.3 11.3 0 0 0 2.3 17.5L1 23l5.7-1.5A11.3 11.3 0 0 0 20.1 3.9ZM12 20.5a9.3 9.3 0 0 1-4.7-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.3 9.3 0 1 1 12 20.5Zm5.1-7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.5.2-.5c.1-.2 0-.4 0-.5s-.7-1.6-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.3-.5-.4Z"/></svg><span>WA ↗</span>
+
+<footer class="site-footer">
+  <a class="wordmark" href="#home">WALEED<span> SOLIMAN</span><i>.</i></a>
+  <p>Art Director &amp; Digital Graphic Designer<br>Cairo, Egypt</p>
+  <div class="footer-links">
+    <a href="https://www.behance.net/waleedzero" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+    <a href="https://wa.me/201066563361" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+    <a href="mailto:waleedzero25@gmail.com">Email ↗</a>
+  </div>
+  <small>© <span id="year"></span> WALEED SOLIMAN. ALL RIGHTS RESERVED. <span class="updated">LAST UPDATED: <time id="last-updated" datetime="2026-12-05">05 DEC 2026</time></span></small>
+  <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+</footer>
+
+<a class="floating-whatsapp" href="https://wa.me/201066563361" target="_blank" rel="noopener noreferrer" aria-label="Contact Waleed on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.3 11.3 0 0 0 2.3 17.5L1 23l5.7-1.5A11.3 11.3 0 0 0 20.1 3.9ZM12 20.5a9.3 9.3 0 0 1-4.7-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.3 9.3 0 1 1 12 20.5Zm5.1-7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.5.2-.5c.1-.2 0-.4 0-.5s-.7-1.6-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.3-.5-.4Z"/></svg>
+  <span>WA ↗</span>
 </a>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
-</body></html>
+</body>
+</html>
